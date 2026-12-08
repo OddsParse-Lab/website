@@ -4,7 +4,7 @@ export type BallastStats = {
   averageDailyReturn: number | null;
   sharpeRatio: number | null;
   decisionLatency: number | null;
-  contractsTraded: number | null;
+  maxDrawdown: number | null;
   liveSince: string;
   updatedAt: string;
 };
@@ -27,9 +27,10 @@ export function parseBallastStats(value: unknown): BallastStats {
   const latency = data.decision_latency_us;
   if (latency !== null && (typeof latency !== "object" || !latency)) throw new Error("Invalid Ballast latency");
   const decisionLatency = latency === null ? null : metric((latency as Record<string, unknown>).p50);
-  const contractsTraded = metric(data.contracts_traded);
+  // Missing drawdown must not prevent the other live metrics from loading.
+  const maxDrawdown = metric(data.max_drawdown_pct ?? null);
   if ((decisionLatency !== null && decisionLatency < 0) ||
-      (contractsTraded !== null && (!Number.isSafeInteger(contractsTraded) || contractsTraded < 0))) {
+      (maxDrawdown !== null && (maxDrawdown < 0 || maxDrawdown > 100))) {
     throw new Error("Invalid Ballast execution metric");
   }
   const sharpeRatio = metric(data.sharpe_ratio);
@@ -37,7 +38,7 @@ export function parseBallastStats(value: unknown): BallastStats {
     // Use the API's completed-day average; percentages and microseconds are already in display units.
     averageDailyReturn: metric(data.average_daily_return_pct),
     sharpeRatio: data.sharpe_days >= 2 ? sharpeRatio : null,
-    decisionLatency, contractsTraded, liveSince: data.live_since, updatedAt: data.updated_at,
+    decisionLatency, maxDrawdown, liveSince: data.live_since, updatedAt: data.updated_at,
   };
 }
 

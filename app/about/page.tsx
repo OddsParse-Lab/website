@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
 import { pageMetadata, pageSchema } from "@/lib/site";
 
-const description = "OddsParse Lab develops systematic arbitrage and market-making strategies through independent quantitative research and proprietary trading technology.";
+const description = "OddsParse Lab is an independent quantitative trading group developing high-frequency arbitrage and market-making strategies for prediction markets.";
 export const metadata = pageMetadata("About - Quantitative Trading & Technology", description, "/about/");
 
 export default function About() {
@@ -14,7 +14,7 @@ export default function About() {
         <div className="about-statement">
           <h1>Quantitative trading<br /><em>and technology.</em></h1>
         </div>
-        <p className="about-introduction">OddsParse Lab is an independent, multi-strategy quantitative trading group. We bring proprietary research, pricing models and execution technology together, with a primary focus on prediction markets.</p>
+        <p className="about-introduction">OddsParse Lab is an independent, multi-strategy quantitative trading group specializing in high-frequency trading. We develop high-frequency arbitrage and market-making strategies for prediction markets, combining proprietary pricing models with low-latency execution.</p>
       </div>
 
       <div className="about-activities">
@@ -24,8 +24,8 @@ export default function About() {
           <p className="about-body">Our broader research includes equity factors and systematic equity strategies.</p>
         </section>
         <section aria-labelledby="technology-heading">
-          <h2 id="technology-heading">Built for execution</h2>
-          <p className="about-body">We build the trading stack in-house, from market-data processing and pricing to order execution. Our Rust engine supports microsecond decisions and millisecond order submission.</p>
+          <h2 id="technology-heading">Engineered for speed</h2>
+          <p className="about-body">Our trading infrastructure is built in-house in Rust, integrating market data, pricing and order execution. Microsecond decision-making and millisecond order submission turn research into action at market speed.</p>
           <p className="about-body">Direct control of the stack lets us develop models and execution together, and measure how each strategy performs in live markets.</p>
         </section>
       </div>

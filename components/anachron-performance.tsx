@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import { fetchAnachronStats, type AnachronStats } from "@/lib/anachron-stats";
 import { AnachronChart } from "./anachron-chart";
 
-const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const datetime = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC" });
 const number = new Intl.NumberFormat("en-US");
 type State = { data: AnachronStats | null; status: "loading" | "ready" | "error" };
 
@@ -40,7 +38,6 @@ export function AnachronPerformance({ active }: { active: boolean }) {
     <figure className="anachron-figure" aria-labelledby="anachron-curve-label">
       <figcaption className="anachron-chart-heading" id="anachron-curve-label">
         <span>Settled performance</span>
-        <span>{data ? <>Since <time dateTime={data.liveSince}>{date.format(new Date(data.liveSince))}</time></> : "Since inception"}</span>
       </figcaption>
       <div className="anachron-chart">
         {data?.curve.length ? active && <AnachronChart points={data.curve} /> : <div className="anachron-chart-empty" role="status">
@@ -54,7 +51,7 @@ export function AnachronPerformance({ active }: { active: boolean }) {
       <div><dt>Markets settled</dt><dd>{data ? number.format(data.marketsSettled) : "—"}</dd></div>
     </dl>
     <div className="project-note anachron-note"><p>
-      <span role="status">{data ? <>{status === "error" ? "Update unavailable · Last data " : "Data through "}<time dateTime={data.dataThrough}>{datetime.format(new Date(data.dataThrough))} UTC</time> · 1h delay</> : status === "error" ? "Retrying automatically." : "Fetching live statistics…"}</span>
+      Phase I live trading is paused while we refine the strategy and pricing model.
     </p></div>
   </div>;
 }

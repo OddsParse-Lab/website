@@ -40,7 +40,7 @@ export function BallastPerformance() {
       <div><dt>Average daily return</dt><dd>{data?.averageDailyReturn != null ? <>{data.averageDailyReturn.toFixed(2)}<span>%</span></> : "—"}</dd></div>
       <div><dt title="Annualized from completed days’ returns on peak capital in use, using √365.">Sharpe ratio</dt><dd>{data?.sharpeRatio != null ? data.sharpeRatio.toFixed(2) : "—"}</dd></div>
       <div><dt>Decision latency · p50</dt><dd>{data?.decisionLatency != null ? <>{number.format(data.decisionLatency)}<span>μs</span></> : "—"}</dd></div>
-      <div><dt>Contracts traded</dt><dd>{data?.contractsTraded != null ? number.format(data.contractsTraded) : "—"}</dd></div>
+      <div><dt>Maximum drawdown</dt><dd>{data?.maxDrawdown != null ? <>{data.maxDrawdown.toFixed(1)}<span>%</span></> : "—"}</dd></div>
     </dl>
     <div className="project-note"><p>
       Daily return is based on realized profit relative to peak capital in use that day.<br />
