@@ -1,31 +1,32 @@
+import styles from "./about.module.css";
 import { SiteShell } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
 import { pageMetadata, pageSchema } from "@/lib/site";
 
-const description = "OddsParse Lab combines proprietary quantitative research with a Rust trading engine, microsecond decision latency, and prediction market execution technology.";
+const description = "OddsParse Lab develops systematic arbitrage and market-making strategies through independent quantitative research and proprietary trading technology.";
 export const metadata = pageMetadata("About - Quantitative Trading & Technology", description, "/about/");
 
 export default function About() {
   return <SiteShell activePage="about">
     <StructuredData data={pageSchema("AboutPage", "About", description, "/about/")} />
-    <main id="main" className="about-editorial">
+    <main id="main" className={`about-editorial ${styles.editorial}`}>
       <div className="about-opening">
         <div className="about-statement">
           <h1>Quantitative trading<br /><em>and technology.</em></h1>
         </div>
-        <p className="about-introduction">OddsParse Lab is an independent quantitative research and trading group building an edge in prediction markets. We combine original models, machine learning, and high-performance engineering to turn market complexity into systematic trading opportunities.</p>
+        <p className="about-introduction">OddsParse Lab is an independent, multi-strategy quantitative trading group. We bring proprietary research, pricing models and execution technology together, with a primary focus on prediction markets.</p>
       </div>
 
       <div className="about-activities">
         <section aria-labelledby="research-heading">
-          <h2 id="research-heading">Quantitative research</h2>
-          <p className="about-body">We develop proprietary models for probabilistic pricing, arbitrage, and market making. Our research examines how information moves, how liquidity forms, and where pricing relationships break down to uncover opportunities within market structure.</p>
-          <p className="about-body">Our work also extends to equity factors and traditional systematic strategies. Across these areas, we pursue original signals and models that can be translated into live trading, with prediction markets as our primary focus.</p>
+          <h2 id="research-heading">Multiple sources of edge</h2>
+          <p className="about-body">Our strategies approach markets through relative pricing and fair value. We develop models for systematic arbitrage and market making, drawing on the structure of event contracts and the behavior of liquidity.</p>
+          <p className="about-body">Our broader research includes equity factors and systematic equity strategies.</p>
         </section>
         <section aria-labelledby="technology-heading">
-          <h2 id="technology-heading">Performance engineering</h2>
-          <p className="about-body">Our proprietary Rust trading engine delivers microsecond decision latency and millisecond order latency at the median, while monitoring nearly 100,000 markets in parallel.</p>
-          <p className="about-body">We develop the critical components in-house, from market-data processing and strategy evaluation to order execution. This gives us the control to optimize the trading stack around our models and bring new research into production.</p>
+          <h2 id="technology-heading">Built for execution</h2>
+          <p className="about-body">We build the trading stack in-house, from market-data processing and pricing to order execution. Our Rust engine supports microsecond decisions and millisecond order submission.</p>
+          <p className="about-body">Direct control of the stack lets us develop models and execution together, and measure how each strategy performs in live markets.</p>
         </section>
       </div>
     </main>
