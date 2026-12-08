@@ -224,6 +224,17 @@ export function useStrategyWheel(count: number) {
       row = parseFloat(getComputedStyle(root!).getPropertyValue("--wheel-step")) || 80;
       paint();
     }
+    function selectLinkedStrategy() {
+      const slug = window.location.hash.slice(1);
+      const index = itemRefs.current.findIndex(item => item?.dataset.strategy === slug);
+      if (index >= 0) {
+        position = target = index;
+        velocity = 0;
+        paint();
+      }
+    }
+    selectLinkedStrategy();
+    window.addEventListener("hashchange", selectLinkedStrategy);
     const resize = new ResizeObserver(onResize);
     resize.observe(root);
     root.addEventListener("pointerenter", onEnter);
@@ -244,6 +255,7 @@ export function useStrategyWheel(count: number) {
       cancelAnimationFrame(frame);
       [hoverTimer, closeTimer, wheelTimer].forEach(clearTimeout);
       resize.disconnect();
+      window.removeEventListener("hashchange", selectLinkedStrategy);
       root.removeEventListener("pointerenter", onEnter);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("pointerdown", onDown);

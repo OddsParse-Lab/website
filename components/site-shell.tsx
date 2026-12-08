@@ -15,8 +15,8 @@ export function SiteShell({ children, activePage = "home", article = false }: { 
       <nav className="main-nav" aria-label="Main navigation">
         <Link href="/" className="nav-link" aria-current={activePage === "home" ? "page" : undefined}>Home</Link>
         <Link href="/strategies/" className="nav-link" aria-current={activePage === "strategies" ? "page" : undefined}>Strategies</Link>
-        <Link href="/blog" className="nav-link" aria-current={activePage === "blog" ? "page" : undefined}>Blog</Link>
-        <Link href="/about" className="nav-link" aria-current={activePage === "about" ? "page" : undefined}>About</Link>
+        <Link href="/blog" className="nav-link" aria-current={activePage === "blog" ? "page" : undefined}>Research</Link>
+        <Link href="/about" className="nav-link" aria-current={activePage === "about" ? "page" : undefined}>Firm</Link>
         <Link href="/contact" className="nav-link" aria-current={activePage === "contact" ? "page" : undefined}>Contact</Link>
       </nav>
     </header>

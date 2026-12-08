@@ -4,7 +4,7 @@ import { StructuredData } from "@/components/structured-data";
 import { pageMetadata, pageSchema, site } from "@/lib/site";
 import { strategies } from "@/lib/strategies";
 
-const description = "Explore OddsParse Lab’s market-making and arbitrage engines, probabilistic pricing models, and research systems for prediction markets.";
+const description = "Explore live arbitrage and market-making strategies at OddsParse Lab, with execution and performance data alongside the archive of earlier research.";
 export const metadata = pageMetadata("Quantitative Trading Strategies", description, "/strategies/");
 
 const structuredData = pageSchema("CollectionPage", "Strategies", description, "/strategies/");
