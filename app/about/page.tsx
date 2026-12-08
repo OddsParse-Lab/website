@@ -1,10 +1,9 @@
-import Link from "next/link";
 import { SiteShell } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
 import { pageMetadata, pageSchema } from "@/lib/site";
 
-const description = "How OddsParse Lab trades event markets through spread arbitrage and market making, with proprietary pricing models and execution systems built in Rust.";
-export const metadata = pageMetadata("The Firm - Quantitative Research and Trading", description, "/about/");
+const description = "OddsParse Lab combines proprietary quantitative research with a Rust trading engine, microsecond decision latency, and prediction market execution technology.";
+export const metadata = pageMetadata("About - Quantitative Trading & Technology", description, "/about/");
 
 export default function About() {
   return <SiteShell activePage="about">
@@ -12,21 +11,21 @@ export default function About() {
     <main id="main" className="about-editorial">
       <div className="about-opening">
         <div className="about-statement">
-          <h1>A focus on<br /><em>event markets.</em></h1>
+          <h1>Quantitative trading<br /><em>and technology.</em></h1>
         </div>
-        <p className="about-introduction">We are an independent quantitative trading group. An event contract pays according to a defined outcome. That structure lets us approach the same market from two directions. We study how contracts should price relative to one another, and what an individual outcome is worth.</p>
+        <p className="about-introduction">OddsParse Lab is an independent quantitative research and trading group building an edge in prediction markets. We combine original models, machine learning, and high-performance engineering to turn market complexity into systematic trading opportunities.</p>
       </div>
 
       <div className="about-activities">
         <section aria-labelledby="research-heading">
-          <h2 id="research-heading">Trading approach</h2>
-          <p className="about-body">Chronallax looks for spreads between contracts whose payouts are linked. The opportunity depends on the relationship between their settlement terms and the prices available on each leg.</p>
-          <p className="about-body">Anachron estimates fair value for individual contracts and quotes against that estimate. Here the central questions are what inventory a fill leaves us holding and how the price moves after we trade.</p>
+          <h2 id="research-heading">Quantitative research</h2>
+          <p className="about-body">We develop proprietary models for probabilistic pricing, arbitrage, and market making. Our research examines how information moves, how liquidity forms, and where pricing relationships break down to uncover opportunities within market structure.</p>
+          <p className="about-body">Our work also extends to equity factors and traditional systematic strategies. Across these areas, we pursue original signals and models that can be translated into live trading, with prediction markets as our primary focus.</p>
         </section>
         <section aria-labelledby="technology-heading">
-          <h2 id="technology-heading">Research and execution</h2>
-          <p className="about-body">Our Rust execution stack processes market data, evaluates trading decisions, and submits orders. We measure decision time and end-to-end order latency separately so we can see where an opportunity is lost.</p>
-          <p className="about-body">Our research has also covered equity factors and systematic equity strategies. Event markets remain our primary focus. We publish selected studies of pricing, liquidity, and live execution in our <Link href="/blog/">research journal</Link>.</p>
+          <h2 id="technology-heading">Performance engineering</h2>
+          <p className="about-body">Our proprietary Rust trading engine delivers microsecond decision latency and millisecond order latency at the median, while monitoring nearly 100,000 markets in parallel.</p>
+          <p className="about-body">We develop the critical components in-house, from market-data processing and strategy evaluation to order execution. This gives us the control to optimize the trading stack around our models and bring new research into production.</p>
         </section>
       </div>
     </main>
