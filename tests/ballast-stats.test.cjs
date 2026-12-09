@@ -7,7 +7,7 @@ const ts = require('typescript');
 const compiled = ts.transpileModule(fs.readFileSync(path.join(__dirname, '../lib/ballast-stats.ts'), 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
-function load(fetch) { const context = { exports: {}, fetch }; vm.runInNewContext(compiled, context); return context.exports; }
+function load() { const context = { exports: {} }; vm.runInNewContext(compiled, context); return context.exports; }
 const sample = {
   live_since: '2026-11-17', updated_at: '2026-11-22T04:43:02Z',
   average_daily_return_pct: 1.38, cumulative_return_pct: 6.65, sharpe_ratio: 49.91, sharpe_days: 4,
@@ -47,17 +47,4 @@ test('rejects malformed metrics and reporting dates instead of displaying mislea
     { live_since: '2026-02-30' }, { updated_at: 'invalid' }, { sharpe_days: 1.5 },
   ]) assert.throws(() => load().parseBallastStats({ ...sample, ...patch }));
   for (const payload of [null, {}, []]) assert.throws(() => load().parseBallastStats(payload));
-});
-
-test('requests current data without credentials, passes cancellation, and rejects network/HTTP/JSON failures', async () => {
-  const signal = new AbortController().signal;
-  const api = load(async (url, options) => {
-    assert.equal(url, 'https://echo.oddsparse.trade/api/ballast-stats');
-    assert.equal(options.signal, signal); assert.equal(options.cache, 'no-store'); assert.equal(options.credentials, 'omit');
-    return { ok: true, json: async () => sample };
-  });
-  assert.equal((await api.fetchBallastStats(signal)).maxDrawdown, 3.7);
-  await assert.rejects(load(async () => ({ ok: false, status: 503 })).fetchBallastStats(signal), /503/);
-  await assert.rejects(load(async () => { throw new Error('Aborted'); }).fetchBallastStats(signal), /Aborted/);
-  await assert.rejects(load(async () => ({ ok: true, json: async () => { throw new Error('Invalid JSON'); } })).fetchBallastStats(signal), /Invalid JSON/);
 });

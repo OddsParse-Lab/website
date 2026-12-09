@@ -1,5 +1,3 @@
-export const ARB_PROFIT_URL = "https://echo.oddsparse.trade/api/arb-profit";
-
 export type ArbPerformance = {
   averageDailyReturn: number | null;
   sharpeRatio: number | null;
@@ -50,10 +48,4 @@ export function parseArbProfit(value: unknown): ArbPerformance {
     startDate: days.length ? days[0].date : null,
     updatedAt: payload.updated_at,
   };
-}
-
-export async function fetchArbProfit(signal: AbortSignal): Promise<ArbPerformance> {
-  const response = await fetch(ARB_PROFIT_URL, { signal, cache: "no-store", credentials: "omit" });
-  if (!response.ok) throw new Error(`Performance request failed: ${response.status}`);
-  return parseArbProfit(await response.json());
 }

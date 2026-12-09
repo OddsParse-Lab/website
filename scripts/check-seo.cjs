@@ -87,7 +87,7 @@ for (const route of routes) {
         assert.match(panel, /<span class="result-label">Average daily return<\/span>/);
         assert.ok(!panel.includes('21.36'), 'Do not present an old static return as live data');
         assert.ok(!panel.includes('Cumulative return') && !panel.includes('result-approx'), 'Chronallax should show Sharpe instead of cumulative return');
-        for (const metric of ['39.3', '2.1', '98,408', 'p50', 'Loading performance data', 'Sharpe ratio', 'peak capital in use']) assert.ok(panel.includes(metric));
+        for (const metric of ['39.3', '2.1', '98,408', 'p50', 'Snapshot', 'Sharpe ratio', 'peak capital in use']) assert.ok(panel.includes(metric));
       }
       if (name === 'Parallax') {
         assert.ok(panel.includes('LLMs compare resolution criteria'));
@@ -241,3 +241,5 @@ for (const route of articleLinks) {
   assert.ok(sitemap.includes(`${base}${route}`), 'The real research article belongs in the sitemap');
 }
 console.log('PASS research article, figures, structured data, and indexing');
+
+require('./check-public-data.cjs');

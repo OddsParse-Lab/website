@@ -1,5 +1,3 @@
-export const ANACHRON_STATS_URL = "https://echo.oddsparse.trade/api/anachron-stats";
-
 export type AnachronStats = {
   curve: { x: number; y: number }[];
   maxDrawdown: number | null;
@@ -71,10 +69,4 @@ export function parseAnachronStats(value: unknown): AnachronStats {
     sharpeDays, marketsSettled: count(data.markets_settled), venues: data.venues as string[],
     liveSince: data.live_since, updatedAt, dataThrough,
   };
-}
-
-export async function fetchAnachronStats(signal: AbortSignal): Promise<AnachronStats> {
-  const response = await fetch(ANACHRON_STATS_URL, { signal, cache: "no-store", credentials: "omit" });
-  if (!response.ok) throw new Error(`Anachron request failed: ${response.status}`);
-  return parseAnachronStats(await response.json());
 }

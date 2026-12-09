@@ -9,8 +9,8 @@ const source = fs.readFileSync(path.join(__dirname, '../lib/arb-profit.ts'), 'ut
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
-function load(fetch) {
-  const context = { exports: {}, fetch };
+function load() {
+  const context = { exports: {} };
   vm.runInNewContext(compiled, context);
   return context.exports;
 }
@@ -61,23 +61,7 @@ test('rejects malformed and duplicated entries rather than biasing the average',
   }
 });
 
-test('requests the API without credentials or cache and passes cancellation through', async () => {
-  const signal = new AbortController().signal;
-  const api = load(async (url, options) => {
-    assert.equal(url, 'https://echo.oddsparse.trade/api/arb-profit');
-    assert.equal(options.credentials, 'omit');
-    assert.equal(options.cache, 'no-store');
-    assert.equal(options.signal, signal);
-    return { ok: true, json: async () => example };
-  });
-  assert.equal((await api.fetchArbProfit(signal)).averageDailyReturn.toFixed(2), '20.90');
-});
 
-test('HTTP failures and invalid JSON propagate instead of becoming zero returns', async () => {
-  const signal = new AbortController().signal;
-  await assert.rejects(load(async () => ({ ok: false, status: 503 })).fetchArbProfit(signal), /503/);
-  await assert.rejects(load(async () => ({ ok: true, json: async () => { throw new Error('Invalid JSON'); } })).fetchArbProfit(signal), /Invalid JSON/);
-});
 
 
 test('uses the API cumulative field without substituting a compounded or average return', () => {

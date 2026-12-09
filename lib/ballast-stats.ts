@@ -1,5 +1,3 @@
-export const BALLAST_STATS_URL = "https://echo.oddsparse.trade/api/ballast-stats";
-
 export type BallastStats = {
   averageDailyReturn: number | null;
   sharpeRatio: number | null;
@@ -40,10 +38,4 @@ export function parseBallastStats(value: unknown): BallastStats {
     sharpeRatio: data.sharpe_days >= 2 ? sharpeRatio : null,
     decisionLatency, maxDrawdown, liveSince: data.live_since, updatedAt: data.updated_at,
   };
-}
-
-export async function fetchBallastStats(signal: AbortSignal): Promise<BallastStats> {
-  const response = await fetch(BALLAST_STATS_URL, { signal, cache: "no-store", credentials: "omit" });
-  if (!response.ok) throw new Error(`Ballast request failed: ${response.status}`);
-  return parseBallastStats(await response.json());
 }

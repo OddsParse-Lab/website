@@ -7,7 +7,7 @@ const ts = require('typescript');
 const compiled = ts.transpileModule(fs.readFileSync(path.join(__dirname, '../lib/anachron-stats.ts'), 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
-function load(fetch) { const context = { exports: {}, fetch }; vm.runInNewContext(compiled, context); return context.exports; }
+function load() { const context = { exports: {} }; vm.runInNewContext(compiled, context); return context.exports; }
 const point = (hour, value) => ({ t: `2026-11-15T${String(hour).padStart(2, '0')}:00:00Z`, value });
 const sample = {
   live_since: '2026-11-15', updated_at: '2026-11-15T21:42:43Z', data_through: '2026-11-15T20:00:00Z',
@@ -69,16 +69,4 @@ test('trims unchanged padding after the settlement cutoff without accepting unre
   assert.equal(result.dataThrough, sample.data_through);
   assert.throws(() => api.parseAnachronStats({ ...padded, curve: [...sample.curve, point(21, 99)] }));
   assert.throws(() => api.parseAnachronStats({ ...padded, curve: [point(21, 100)] }));
-});
-
-test('fetch passes abort signal without credentials or caching and rejects HTTP/JSON failures', async () => {
-  const signal = new AbortController().signal;
-  const api = load(async (url, options) => {
-    assert.equal(url, 'https://echo.oddsparse.trade/api/anachron-stats');
-    assert.equal(options.signal, signal); assert.equal(options.cache, 'no-store'); assert.equal(options.credentials, 'omit');
-    return { ok: true, json: async () => sample };
-  });
-  assert.equal((await api.fetchAnachronStats(signal)).marketsSettled, 536);
-  await assert.rejects(load(async () => ({ ok: false, status: 503 })).fetchAnachronStats(signal), /503/);
-  await assert.rejects(load(async () => ({ ok: true, json: async () => { throw new Error('Invalid JSON'); } })).fetchAnachronStats(signal), /Invalid JSON/);
 });
