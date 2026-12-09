@@ -1,0 +1,24 @@
+.trigger {
+  cursor: pointer;
+  appearance: none;
+  transition: opacity 150ms ease;
+}
+.trigger:hover { opacity: .7; }
+.trigger:focus-visible { outline: 2px solid #858d88; outline-offset: 3px; }
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  width: min(310px, calc(100vw - 32px));
+  padding: 18px 20px;
+  border: 1px solid #e4e7e5;
+  border-radius: 14px;
+  background: #fff;
+  color: #202522;
+  box-shadow: 0 8px 32px #14251b12, 0 2px 6px #14251b05;
+  font-family: "DM Sans", Arial, sans-serif;
+  white-space: normal;
+  text-align: left;
+}
+.tooltip > strong { font-size: 14px; font-weight: 600; }
+.tooltip p { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #69716c; }
+.tooltip b { color: #343c37; font-weight: 500; }

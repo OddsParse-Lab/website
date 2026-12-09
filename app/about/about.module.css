@@ -38,3 +38,72 @@
   .editorial :global(.about-opening) { grid-template-columns: 1fr; }
   .editorial :global(.about-introduction) { font-size: 16px; }
 }
+
+.tradingProfiles {
+  margin-top: 24px;
+}
+.tradingLabel {
+  margin: 0 0 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #858b90;
+}
+.accountRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.accountName {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #343a3e;
+}
+.accountAt {
+  display: inline-block;
+  transform: translateY(-1px);
+}
+.accountName a {
+  text-decoration: underline;
+  text-decoration-color: #d4d8da;
+  text-underline-offset: 4px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.accountName a:hover {
+  color: #18191a;
+  text-decoration-color: currentColor;
+}
+.accountWithBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.traderBadge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 3px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid #cdd2d0;
+  border-radius: 999px;
+  background: transparent;
+  color: #18191a;
+}
+.traderBadge svg { flex-shrink: 0; }
+.traderBadgeText {
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-stretch: condensed;
+  font-size: 12px;
+  font-weight: 800;
+  -webkit-text-stroke: .15px currentColor;
+  line-height: 15px;
+  letter-spacing: -.12px;
+  text-box: trim-both cap alphabetic;
+  transform: translateY(.25px);
+}
