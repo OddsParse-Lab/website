@@ -1,5 +1,5 @@
 .trigger {
-  cursor: pointer;
+  cursor: help;
   appearance: none;
   transition: opacity 150ms ease;
 }

@@ -8,17 +8,16 @@ export function TopTraderBadge({ children, className }: { children: ReactNode; c
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const tooltip = useRef<HTMLDivElement>(null);
-  const pinned = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
 
   function clearTimer() { if (timer.current) clearTimeout(timer.current); }
-  function close() { clearTimer(); pinned.current = false; setOpen(false); }
+  function close() { clearTimer(); setOpen(false); }
   function enter() { clearTimer(); setOpen(true); }
   function leave() {
     clearTimer();
-    if (!pinned.current && !trigger.current?.matches(":focus-visible")) {
+    if (!trigger.current?.matches(":focus-visible")) {
       timer.current = setTimeout(() => setOpen(false), 120);
     }
   }
@@ -54,10 +53,9 @@ export function TopTraderBadge({ children, className }: { children: ReactNode; c
 
   return <>
     <button ref={trigger} type="button" className={`${className} ${styles.trigger}`}
-      aria-label="About the Top Trader badge" aria-expanded={open} aria-describedby={open ? id : undefined}
+      aria-label="About the Top Trader badge" aria-describedby={open ? id : undefined}
       onPointerEnter={event => { if (event.pointerType !== "touch") enter(); }} onPointerLeave={leave}
-      onFocus={() => { if (trigger.current?.matches(":focus-visible")) enter(); }} onBlur={close}
-      onClick={() => { clearTimer(); pinned.current = !pinned.current; setOpen(pinned.current); }}>
+      onFocus={() => { if (trigger.current?.matches(":focus-visible")) enter(); }} onBlur={close}>
       {children}
     </button>
     {open && createPortal(<div ref={tooltip} id={id} role="tooltip" className={styles.tooltip}
